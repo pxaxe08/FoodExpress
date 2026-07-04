@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FoodExpress</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f4f4f4;
+}
+
+header{
+    background:#ff5722;
+    color:white;
+    padding:20px;
+    text-align:center;
+}
+
+nav{
+    background:#333;
+    padding:15px;
+    text-align:center;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin:15px;
+}
+
+nav a:hover{
+    color:orange;
+}
+
+section{
+    padding:40px;
+}
+
+.hero{
+    background:#ffe0b2;
+    text-align:center;
+    padding:60px;
+}
+
+.hero button{
+    padding:12px 25px;
+    background:#ff5722;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+.cards{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:20px;
+}
+
+.card{
+    background:white;
+    width:250px;
+    padding:15px;
+    border-radius:10px;
+    text-align:center;
+    box-shadow:0 0 10px gray;
+}
+
+.card img{
+    width:100%;
+    border-radius:10px;
+}
+
+button{
+    margin-top:10px;
+    padding:10px 20px;
+    background:#ff5722;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+footer{
+    background:#222;
+    color:white;
+    text-align:center;
+    padding:20px;
+    margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🍔 FoodExpress</h1>
+<p>Fast Food Delivery</p>
+</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#restaurants">Restaurants</a>
+<a href="#menu">Menu</a>
+<a href="#cart">Cart</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<section id="home" class="hero">
+<h1>Order Your Favourite Food</h1>
+<p>Fresh • Fast • Affordable</p>
+<br>
+<button onclick="scrollToMenu()">Order Now</button>
+</section>
+
+<section id="restaurants">
+<h2 align="center">Restaurants</h2>
+<br>
+
+<div class="cards">
+
+<div class="card">
+<img src="https://via.placeholder.com/250x150?text=Pizza" alt="Pizza">
+<h3>Pizza Palace</h3>
+<p>⭐4.8 | 25 mins</p>
+<button onclick="showMenu('Pizza Palace')">View Menu</button>
+</div>
+
+<div class="card">
+<img src="https://via.placeholder.com/250x150?text=Burger" alt="Burger">
+<h3>Burger House</h3>
+<p>⭐4.7 | 20 mins</p>
+<button onclick="showMenu('Burger House')">View Menu</button>
+</div>
+
+<div class="card">
+<img src="https://via.placeholder.com/250x150?text=Biryani" alt="Biryani">
+<h3>Biryani Corner</h3>
+<p>⭐4.9 | 30 mins</p>
+<button onclick="showMenu('Biryani Corner')">View Menu</button>
+</div>
+
+</div>
+
+</section>
+
+<section id="menu">
+
+<h2 align="center">Food Menu</h2>
+
+<br>
+
+<div class="cards">
+
+<div class="card">
+<h3>🍕 Pizza</h3>
+<p>₹299</p>
+<button onclick="addToCart('Pizza',299)">Add to Cart</button>
+</div>
+
+<div class="card">
+<h3>🍔 Burger</h3>
+<p>₹199</p>
+<button onclick="addToCart('Burger',199)">Add to Cart</button>
+</div>
+
+<div class="card">
+<h3>🍗 Chicken Biryani</h3>
+<p>₹249</p>
+<button onclick="addToCart('Biryani',249)">Add to Cart</button>
+</div>
+
+</div>
+
+</section>
+
+<section id="cart">
+
+<h2 align="center">Cart</h2>
+
+<p align="center" id="cartItems">No Items</p>
+
+<p align="center">
+Total : ₹<span id="total">0</span>
+</p>
+
+<center>
+<button onclick="checkout()">Checkout</button>
+</center>
+
+</section>
+
+<section id="contact">
+
+<h2 align="center">Contact</h2>
+
+<p align="center">
+📧 foodexpress@gmail.com
+</p>
+
+<p align="center">
+📞 +91 9876543210
+</p>
+
+</section>
+
+<footer>
+
+<h3>FoodExpress</h3>
+
+<p>©2026 All Rights Reserved</p>
+
+</footer>
+
+<script>
+
+let total=0;
+let items=[];
+
+function addToCart(name,price){
+
+items.push(name);
+
+total+=price;
+
+document.getElementById("cartItems").innerHTML=
+items.join("<br>");
+
+document.getElementById("total").innerHTML=total;
+
+alert(name+" Added!");
+
+}
+
+function checkout(){
+
+if(total==0){
+alert("Cart Empty");
+}
+else{
+alert("Order Placed Successfully!\nTotal ₹"+total);
+
+items=[];
+
+total=0;
+
+document.getElementById("cartItems").innerHTML="No Items";
+
+document.getElementById("total").innerHTML=0;
+}
+
+}
+
+function showMenu(name){
+
+alert("Opening menu of "+name);
+
+}
+
+function scrollToMenu(){
+
+document.getElementById("menu").scrollIntoView({
+behavior:"smooth"
+});
+
+}
+
+</script>
+
+</body>
+</html>
